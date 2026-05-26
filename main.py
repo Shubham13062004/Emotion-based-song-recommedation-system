@@ -3,6 +3,8 @@ from transformers import pipeline
 from textblob import TextBlob
 import spotipy
 from spotipy.oauth2 import SpotifyClientCredentials
+from dotenv import load_dotenv
+
 
 
 # Emotion detection using Hugging Face Transformers
@@ -37,9 +39,11 @@ emotion_to_genre = {
 }
 
 # Set up Spotify API
+load_dotenv()
+
 sp = spotipy.Spotify(auth_manager=SpotifyClientCredentials(
-    client_id="2f9bc68d1d784df1838acd0c3c11a61a",  #Client ID using spotify for devs
-    client_secret="d67e73ddc415456489c69506015bf0ad"  #Client Secret using spotify for devs
+    client_id=os.getenv("SPOTIFY_CLIENT_ID"),
+    client_secret=os.getenv("SPOTIFY_CLIENT_SECRET")
 ))
 
 
